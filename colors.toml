@@ -1,0 +1,59 @@
+mode = "dark"
+
+# Obsidian Glass: a GitHub-Dark-derived palette (deep blue-black canvas,
+# cool blue accent) paired with heavy compositor blur and translucent
+# surfaces everywhere, so window edges read as frosted glass over the
+# desktop instead of flat panels.
+
+accent = "#58a6ff"
+selection = "#1f6feb"
+muted = "#484f58"
+
+background = "#0d1117"
+dark_background = "#010409"
+darker_background = "#000000"
+lighter_background = "#161b22"
+
+foreground = "#e6edf3"
+dark_foreground = "#8b949e"
+light_foreground = "#c9d1d9"
+bright_foreground = "#f0f6fc"
+
+red = "#f85149"
+yellow = "#d29922"
+orange = "#db6d28"
+green = "#3fb950"
+cyan = "#39c5cf"
+blue = "#58a6ff"
+magenta = "#bc8cff"
+
+bright_red = "#ff7b72"
+bright_yellow = "#e3b341"
+bright_green = "#56d364"
+bright_cyan = "#56d4dd"
+bright_blue = "#79c0ff"
+bright_magenta = "#d2a8ff"
+
+# Full ANSI 16-color palette (explicit, for terminal/legacy consumers).
+color0 = "#0d1117"
+color1 = "#f85149"
+color2 = "#3fb950"
+color3 = "#d29922"
+color4 = "#58a6ff"
+color5 = "#bc8cff"
+color6 = "#39c5cf"
+color7 = "#b1bac4"
+color8 = "#484f58"
+color9 = "#ff7b72"
+color10 = "#56d364"
+color11 = "#e3b341"
+color12 = "#79c0ff"
+color13 = "#d2a8ff"
+color14 = "#56d4dd"
+color15 = "#f0f6fc"
+
+# Fallback used only if the theme's own hyprland.lua is ever removed
+# (omarchy-theme-set-templates would then fall back to generating border
+# colors from these two keys via hyprland.lua.tpl).
+hyprland_active_border = "rgba(58a6ffee) rgba(79c0ffee) 45deg"
+hyprland_inactive_border = "rgba(30363dcc)"

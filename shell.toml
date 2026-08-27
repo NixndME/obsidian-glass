@@ -1,0 +1,136 @@
+# Obsidian Glass shell surfaces. This build of Omarchy renders the bar,
+# lock screen, launcher, and popups via the Quickshell-based Omarchy shell
+# (there is no waybar.css here) — translucency for all of it lives below.
+# Colors match colors.toml; alpha values are tuned for a glass look.
+
+[bar]
+background       = "#0d1117"
+background-alpha = 0.6
+text             = "#e6edf3"
+active           = "#f85149"
+scale-with-font  = true
+size-horizontal  = 26
+size-vertical    = 28
+
+[hyprland]
+active-border            = "rgba(58a6ffee) rgba(79c0ffee) 45deg"
+active-border-foreground = "#e6edf3"
+
+[controls]
+normal-color        = "#e6edf3"
+normal-fill-alpha   = 0.04
+normal-border       = "#e6edf3"
+normal-border-width = 1
+normal-border-alpha = 0.4
+
+hover-cursor-color        = "#e6edf3"
+hover-cursor-fill-alpha   = 0.08
+hover-cursor-border       = "#e6edf3"
+hover-cursor-border-width = 1
+hover-cursor-border-alpha = 0.25
+
+focus-color        = "#e6edf3"
+focus-fill-alpha   = 0.08
+focus-border       = "#e6edf3"
+focus-border-width = 1
+focus-border-alpha = 0.25
+
+selected-color        = "#e6edf3"
+selected-fill-alpha   = 0.18
+selected-border       = "#e6edf3"
+selected-border-width = 0
+selected-border-alpha = 1.0
+
+pressed-fill-alpha   = 0.22
+selection-fill-alpha = 0.35
+
+[spacing]
+scale = 1.0
+scale-with-font = true
+
+[font]
+base-size = 12
+
+[popups]
+background       = "#0d1117"
+background-alpha = 0.75
+text             = "#e6edf3"
+border           = "hyprland.active-border"
+border-alpha     = 1.0
+
+[tooltip]
+background       = "#0d1117"
+background-alpha = 0.85
+text             = "#e6edf3"
+border           = "hyprland.active-border-foreground"
+border-alpha     = 1.0
+
+[notifications]
+background       = "#0d1117"
+background-alpha = 0.8
+text             = "#e6edf3"
+border           = "hyprland.active-border"
+border-alpha     = 1.0
+countdown        = "#58a6ff"
+
+[launcher]
+background                = "#0d1117"
+background-alpha          = 0.8
+text                      = "#e6edf3"
+border                    = "hyprland.active-border-foreground"
+border-alpha              = 1.0
+scrim                     = "#0d1117"
+scrim-alpha               = 0.5
+selected-background       = "#e6edf3"
+selected-background-alpha = 0.08
+selected-text             = "#58a6ff"
+selected-border           = "hyprland.active-border-foreground"
+selected-border-alpha     = 0.25
+
+[menu]
+background                = "#0d1117"
+background-alpha          = 0.8
+text                      = "#e6edf3"
+border                    = "hyprland.active-border-foreground"
+border-alpha              = 1.0
+scrim                     = "#0d1117"
+scrim-alpha               = 0.5
+selected-background       = "#e6edf3"
+selected-background-alpha = 0.08
+selected-text             = "#58a6ff"
+selected-border           = "hyprland.active-border-foreground"
+selected-border-alpha     = 0.25
+
+[polkit]
+background       = "#0d1117"
+background-alpha = 0.88
+text             = "#e6edf3"
+text-error       = "#f85149"
+border           = "hyprland.active-border"
+border-error     = "#f85149"
+border-alpha     = 1.0
+scrim            = "#0d1117"
+scrim-alpha      = 0.5
+accent           = "#58a6ff"
+
+[lock]
+background       = "#0d1117"
+background-alpha = 0.8
+text             = "#e6edf3"
+placeholder      = "#8b949e"
+text-error       = "#f85149"
+border           = "hyprland.active-border"
+border-active    = "hyprland.active-border"
+border-error     = "#f85149"
+border-alpha     = 1.0
+selection        = "#58a6ff"
+selection-alpha  = 0.45
+
+[image-picker]
+scrim                   = "#0d1117"
+scrim-alpha             = 0.5
+text                    = "#e6edf3"
+selected-border         = "#58a6ff"
+selected-border-alpha   = 1.0
+unselected-border       = "#e6edf3"
+unselected-border-alpha = 0.28
