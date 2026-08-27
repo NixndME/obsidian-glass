@@ -5,6 +5,38 @@ glassmorphism: heavy compositor blur, translucent windows, a translucent
 bar/menu/lock stack, and 80% terminal opacity, all over a deep blue-black
 (`#0d1117`) canvas with a cool blue accent (`#58a6ff`).
 
+## Installation
+
+On a fresh Omarchy system:
+
+```sh
+omarchy theme install https://github.com/NixndME/obsidian-glass
+omarchy theme set obsidian-glass
+```
+
+`omarchy theme install` clones this repo straight into
+`~/.config/omarchy/themes/obsidian-glass`. Equivalently, you can clone it
+yourself:
+
+```sh
+git clone https://github.com/NixndME/obsidian-glass.git \
+  ~/.config/omarchy/themes/obsidian-glass
+omarchy theme set obsidian-glass
+```
+
+After `theme set`, obsidian-glass should also show up as a screenshot tile
+in Omarchy's theme switcher (`Super+Ctrl+Space` by default, or whatever
+you've bound it to).
+
+**Note on blur/opacity:** `hyprland.lua` in this theme only wins if your
+own `~/.config/hypr/looknfeel.lua` doesn't *also* set `decoration.blur` or
+the `default-opacity` window rule — that personal file is loaded after
+every theme's `hyprland.lua`, so any key it sets always overrides the
+theme's value. A stock, unedited Omarchy install has no such override, so
+the theme's blur (size 6, 3 passes) and opacity (0.90/0.85) apply
+automatically. If you've customized `looknfeel.lua` yourself, check it for
+conflicting `decoration.blur` / `default-opacity` settings.
+
 ## Contents
 
 - `colors.toml` — the palette every templated app (btop, Neovim, VS Code,
