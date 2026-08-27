@@ -37,6 +37,19 @@ the theme's blur (size 6, 3 passes) and opacity (0.90/0.85) apply
 automatically. If you've customized `looknfeel.lua` yourself, check it for
 conflicting `decoration.blur` / `default-opacity` settings.
 
+## Recommended terminal
+
+All four Omarchy terminals (Alacritty, foot, kitty, Ghostty) are themed
+here, but they're not equivalent: foot has no true smooth/animated
+scrolling (whole-line jumps only, by design) and doesn't hot-reload theme
+changes — you have to close and reopen foot windows after `theme set`.
+Ghostty and kitty both render continuously and handle fractional trackpad
+scroll deltas, so scrolling actually glides; both also pick up theme
+changes live. **Ghostty is the recommended default** for this theme —
+install with `omarchy pkg add ghostty`, then make it default via
+`~/.config/xdg-terminals.list` (put `com.mitchellh.ghostty.desktop` above
+`foot.desktop`).
+
 ## Contents
 
 - `colors.toml` — the palette every templated app (btop, Neovim, VS Code,
@@ -50,8 +63,9 @@ conflicting `decoration.blur` / `default-opacity` settings.
   Quickshell-based Omarchy shell rather than waybar, so this file is the
   waybar-equivalent transparency layer.
 - `alacritty.toml` / `foot.ini` / `kitty.conf` / `ghostty.conf` — palette
-  plus 80% terminal opacity (`ghostty.conf` also sets a 20px compositor
-  blur radius, its own take on window blur).
+  plus 80% terminal opacity. Ghostty's own `background-blur` setting isn't
+  used: it's only functional on macOS/KDE Plasma, so on Hyprland the
+  compositor blur from `hyprland.lua` is what actually blurs the terminal.
 - `icons.theme` — `Yaru-blue`
 - `backgrounds/` — two dark abstract wallpapers matching the palette:
   `1-obsidian-deep-field` (default) and `2-obsidian-glass-panes`
