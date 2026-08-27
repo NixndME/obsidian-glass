@@ -56,16 +56,46 @@ conflicting `decoration.blur` / `default-opacity` settings.
 - `backgrounds/` — two dark abstract wallpapers matching the palette:
   `1-obsidian-deep-field` (default) and `2-obsidian-glass-panes`
 - `preview.png` — theme-switcher screenshot
+- `zen/` — hand-written Zen Browser theming (see [Zen Browser](#zen-browser)
+  below); not part of Omarchy's own pipeline
 
-btop, Neovim (`aether.nvim`), VS Code/VSCodium/Cursor, Chromium, and the
-lock/menu/notification surfaces all pick up the palette automatically from
-`colors.toml` via Omarchy's built-in templates — no per-app file needed for
-those.
+btop, Neovim (`aether.nvim`), VS Code/VSCodium/Cursor, Chromium/Chrome/
+Edge/Brave (toolbar color only), Obsidian, Helix, Claude Code, gum, the
+Hyprland screen-share picker, RGB keyboard, and GTK icon/color-scheme
+(Nautilus etc.) all pick up the palette automatically from `colors.toml`
+via Omarchy's built-in templates — no per-app file needed for those.
+
+**Not covered by Omarchy, and not addressed here:** Qt apps (no qt5ct/
+qt6ct integration in Omarchy) and non-Omarchy Electron apps (Discord,
+Slack, etc.).
 
 Monospace font (JetBrainsMono Nerd Font) is a system-wide Omarchy setting
 (`omarchy font set`), not a per-theme one; this machine already has it set.
 Omarchy has no per-theme UI/menu font — the shell's font is whatever
 `org.gnome.desktop.interface font-name` (GTK) is set to system-wide.
+
+## Zen Browser
+
+Omarchy's theming pipeline has no Firefox/Zen hook at all — `zen/` fills
+that gap by hand: a `userChrome.css`/`userContent.css` pair (tab bar, URL
+bar, panels, context menus, sidebar, findbar, selection/scrollbar color)
+plus the `user.js` pref that lets Zen load them. Not managed by Omarchy or
+ZenMods. Flat, opaque chrome by design, matching this theme family's rule
+that the compositor (Hyprland blur + opacity) is the only transparency
+layer — browser chrome stays solid so page content keeps accurate color.
+
+To apply it to a Zen profile:
+
+```sh
+PROFILE=~/.config/zen/<your-profile-dir>   # see ~/.config/zen/profiles.ini
+mkdir -p "$PROFILE/chrome"
+cp zen/userChrome.css zen/userContent.css "$PROFILE/chrome/"
+grep -q legacyUserProfileCustomizations "$PROFILE/user.js" 2>/dev/null \
+  || cat zen/user.js >> "$PROFILE/user.js"
+```
+
+Restart Zen — `userChrome.css`/`userContent.css` only load at browser
+startup, so an already-running Zen window won't pick this up live.
 
 ## Reapply after editing
 

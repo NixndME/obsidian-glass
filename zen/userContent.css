@@ -1,0 +1,26 @@
+/* obsidian-glass — content-side touches. Scoped to privileged/blank pages
+   only so real websites keep their own design; this never reskins
+   arbitrary http(s) content. */
+
+@-moz-document url(about:blank), url(about:newtab), url(about:home), url(about:privatebrowsing) {
+  :root {
+    background-color: #0d1117 !important;
+  }
+}
+
+/* Cosmetic only — safe site-wide: selection tint + scrollbar colors */
+* {
+  scrollbar-color: #1f6feb #0d1117;
+}
+
+::selection {
+  background-color: #1f6feb;
+  color: #f0f6fc;
+}
+
+@-moz-document url-prefix(about:) {
+  ::selection {
+    background-color: #1f6feb;
+    color: #f0f6fc;
+  }
+}
